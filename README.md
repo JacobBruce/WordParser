@@ -2,7 +2,9 @@
 
 WordParser can build a vocabulary of words by scanning text files. It can also track word relationships (e.g. what words are most likely to come before or after a given word), and using those word relationships it can compute the semantic similarly between words. WordParser is used to generate some of the word files used by [Wordsmith](https://github.com/JacobBruce/Wordsmith).
 
-**Note:** WordParser expects UTF8 or ASCII text files and will skip words containing characters with a character code greater than 255. This allows words to contain some unicode characters, so the output word files are saved in UTF8 format.
+Similarities are the cosine similarity of PPMI-weighted context vectors (built from the before/after links), so scores are in the range (0,1].
+
+**Note:** WordParser expects UTF8 or ASCII text files and will skip words containing characters with a character code greater than 255. This allows words to contain some unicode characters, so the output word files are saved in UTF8 format. Requires C++20.
 
 ## USAGE
 
@@ -59,6 +61,8 @@ int main()
 	WordParser::SaveSimWords(simWords, "C:/english_wordsims.txt");
 }
 ```
+
+Word webs and similarity lists can also be saved/loaded in a smaller, faster binary format (`.bin`) using `SaveWordWebBin`, `LoadWordWebBin`, `SaveSimWordsBin` and `LoadSimWordsBin`. The text functions are still available. The format of each file is documented above its Save function in `WordParser.h`.
 
 ## Dependencies
 
